@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điều khiển | C1-TW</title>
+    <style>
+        body {
+            margin:0;
+            background-color:#fff;
+            color:#000;
+            font-family:-apple-system,BlinkMacSystemFont,'Inter',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;
+        }
+        .app-shell {
+            max-width:1200px;
+            margin:24px auto;
+            background-color:#fdf0e6;
+            border:1px solid #e4cdbd;
+            border-radius:8px;
+            min-height:100vh;         /* full chiều cao viewport */
+            box-sizing:border-box;
+            padding:24px;
+            display:flex;
+            flex-direction:column;
+        }
+        .topbar {
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            margin-bottom:32px;
+        }
+        .brand-chip {
+            background-color:#fff;
+            border:1px solid #999;
+            border-radius:8px;
+            font-weight:600;
+            font-size:16px;
+            padding:8px 14px;
+            box-shadow:0 2px 4px rgba(0,0,0,0.06);
+        }
+        .user-mini {
+            display:flex;
+            align-items:center;
+            gap:12px;
+            font-size:14px;
+            color:#000;
+            font-weight:500;
+        }
+        .user-avatar {
+            width:36px;
+            height:36px;
+            border-radius:50%;
+            background-color:#fff;
+            border:1px solid #999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:600;
+            font-size:13px;
+            color:#000;
+        }
+        .logout-btn {
+            background:none;
+            border:1px solid #999;
+            border-radius:4px;
+            padding:6px 10px;
+            font-size:13px;
+            cursor:pointer;
+        }
+        .greet-block {
+            margin-bottom:24px;
+        }
+        .hello {
+            font-size:20px;
+            font-weight:600;
+            margin:0 0 4px;
+            color:#000;
+        }
+        .subhello {
+            font-size:14px;
+            color:#444;
+            margin:0;
+        }
+        .cards-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:16px;
+            margin-bottom:32px;
+        }
+        .card {
+            background-color:#fff;
+            border:1px solid #cfcfcf;
+            border-radius:8px;
+            box-shadow:0 2px 4px rgba(0,0,0,0.05);
+            padding:16px 20px;
+        }
+        .card-head {
+            display:flex;
+            align-items:baseline;
+            justify-content:space-between;
+            margin-bottom:12px;
+        }
+        .card-title {
+            font-size:14px;
+            font-weight:600;
+            color:#000;
+        }
+        .card-action {
+            font-size:12px;
+            color:#1a73e8;
+            text-decoration:none;
+            font-weight:500;
+        }
+        .money-big {
+            font-size:24px;
+            font-weight:600;
+            color:#000;
+        }
+        .money-sub {
+            font-size:13px;
+            color:#444;
+            margin-top:4px;
+        }
+        .list-row {
+            display:flex;
+            justify-content:space-between;
+            font-size:14px;
+            padding:8px 0;
+            border-bottom:1px solid #eee;
+        }
+        .list-row:last-child {
+            border-bottom:none;
+        }
+        .list-left {
+            display:flex;
+            flex-direction:column;
+        }
+        .list-main {
+            font-weight:500;
+            color:#000;
+        }
+        .list-sub {
+            font-size:12px;
+            color:#666;
+        }
+        .list-amount {
+            font-weight:600;
+            white-space:nowrap;
+        }
+        .neg { color:#d32f2f; }
+        .pos { color:#1a7f37; }
+        .budget-wrap {
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+            font-size:13px;
+        }
+        .budget-line {
+            display:flex;
+            justify-content:space-between;
+        }
+        .budget-name {
+            font-weight:500;
+        }
+        .budget-usage {
+            font-weight:600;
+        }
+        .warn { color:#d32f2f; }
+
+        .cta-row {
+            text-align:center;
+            margin-top:40px;
+            font-size:14px;
+        }
+        .btn-main {
+            background-color:#337dff;
+            color:#fff;
+            border:1px solid #0f4fff;
+            border-radius:8px;
+            font-size:14px;
+            font-weight:600;
+            padding:10px 14px;
+            text-decoration:none;
+            display:inline-block;
+            min-width:160px;
+            text-align:center;
+        }
+        .link-small {
+            font-size:13px;
+            color:#1a73e8;
+            text-decoration:none;
+            font-weight:500;
+            display:inline-block;
+            margin-top:12px;
+        }
+
+        @media (max-width:480px){
+            .user-mini span.username-label{
+                display:none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand-chip">
+            <span style="color:#ffa726;">C1-</span>TW
+        </div>
+
+        <div class="user-mini">
+            <div class="user-avatar">U</div>
+            <span class="username-label">
+          xin chào,
+          <span th:text="${username}">Người dùng</span>
+        </span>
+
+            <form action="/logout" method="post" style="margin:0;">
+                <button type="submit" class="logout-btn">Đăng xuất</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="greet-block">
+        <h2 class="hello">Ví tiền của bạn hôm nay</h2>
+        <p class="subhello">Tổng quan nhanh về số dư, chi tiêu mới nhất và ngân sách tháng này.</p>
+    </section>
+
+    <section class="cards-grid">
+
+        <div class="card">
+            <div class="card-head">
+                <div class="card-title">Tổng số dư ví</div>
+                <a href="#" class="card-action">Quản lý ví</a>
+            </div>
+            <div class="money-big">42.300.000 đ</div>
+            <div class="money-sub">Gồm Tiền mặt · Vietcombank · Momo</div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <div class="card-title">Chi tiêu gần đây</div>
+                <a href="#" class="card-action">Xem tất cả</a>
+            </div>
+
+            <div class="list-row">
+                <div class="list-left">
+                    <div class="list-main">Ăn trưa</div>
+                    <div class="list-sub">Hôm nay · Ví tiền mặt</div>
+                </div>
+                <div class="list-amount neg">- 65.000 đ</div>
+            </div>
+
+            <div class="list-row">
+                <div class="list-left">
+                    <div class="list-main">Grab di chuyển</div>
+                    <div class="list-sub">Hôm qua · Momo</div>
+                </div>
+                <div class="list-amount neg">- 42.000 đ</div>
+            </div>
+
+            <div class="list-row">
+                <div class="list-left">
+                    <div class="list-main">Lương tháng 10</div>
+                    <div class="list-sub">2 ngày trước · Vietcombank</div>
+                </div>
+                <div class="list-amount pos">+ 15.000.000 đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <div class="card-title">Ngân sách tháng này</div>
+                <a href="#" class="card-action">Thiết lập</a>
+            </div>
+
+            <div class="budget-wrap">
+                <div class="budget-line">
+                    <div class="budget-name">Ăn uống</div>
+                    <div class="budget-usage warn">2.300.000 / 3.000.000 đ</div>
+                </div>
+                <div class="budget-line">
+                    <div class="budget-name">Đi lại</div>
+                    <div class="budget-usage">520.000 / 1.500.000 đ</div>
+                </div>
+                <div class="budget-line">
+                    <div class="budget-name">Mua sắm cá nhân</div>
+                    <div class="budget-usage">1.200.000 / 4.000.000 đ</div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="cta-row">
+        <a class="btn-main" href="#">Thêm giao dịch mới</a><br/>
+        <a class="link-small" href="#">Xem mục tiêu tiết kiệm của tôi</a>
+    </section>
+
+</div>
+</body>
+</html>

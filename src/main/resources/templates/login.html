@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập | C1-TW</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #fff;
+            color: #000;
+            font-family: -apple-system,BlinkMacSystemFont,'Inter',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;
+        }
+
+        .screen-shell {
+            min-height: 100vh; /* phủ hết chiều cao */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* hơi xuống 1 chút như mock */
+            padding-top: 40px;
+            padding-bottom: 40px;
+            box-sizing: border-box;
+
+            background-color: #fdf0e6;
+            border: 1px solid #e4cdbd;
+            border-radius: 8px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .inner-wrapper {
+            width: 100%;
+            max-width: 420px;
+            background-color: #fff;
+            border: 1px solid #999;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            padding: 24px;
+        }
+
+        .page-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: #999;
+            margin: 0 0 16px 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .brand .c1 {
+            color: #ffa726;
+        }
+
+        .form-field {
+            margin-bottom: 12px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 15px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            outline: none;
+            background-color: #f9fafb;
+        }
+        .text-input:focus {
+            border-color: #1a73e8;
+            box-shadow: 0 0 0 3px rgba(26,115,232,0.2);
+            background-color: #fff;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background-color: #337dff;
+            color: #fff;
+            border: 1px solid #0f4fff;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 11px 12px;
+            cursor: pointer;
+        }
+
+        .forgot-row {
+            font-size: 13px;
+            color: #444;
+            margin: 12px 0 16px;
+            text-align: center;
+        }
+        .forgot-row a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .or-line {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #444;
+            margin: 16px 0;
+        }
+        .or-line .bar {
+            flex: 1;
+            height: 1px;
+            background-color: #999;
+        }
+        .or-line .label {
+            padding: 0 8px;
+        }
+
+        .btn-alt {
+            width: 100%;
+            background-color: #efefef;
+            color: #000;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 11px 12px;
+            cursor: pointer;
+        }
+
+        .bottom-link {
+            font-size: 13px;
+            color: #000;
+            margin-top: 16px;
+            text-align: center;
+        }
+        .bottom-link a {
+            color: #1a73e8;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+<div class="screen-shell">
+    <div class="inner-wrapper">
+        <div class="page-title">Đăng nhập</div>
+
+        <div class="brand">
+            <span class="c1">C1-</span>TW
+        </div>
+
+        <!-- Quan trọng:
+             - name="username" phải là email bạn dùng khi đăng ký
+             - name="password" là mật khẩu -->
+        <form method="post" action="/login">
+            <div class="form-field">
+                <input
+                        class="text-input"
+                        name="username"
+                        type="text"
+                        placeholder="Email đăng ký"
+                        autocomplete="username"
+                        required
+                />
+            </div>
+
+            <div class="form-field">
+                <input
+                        class="text-input"
+                        name="password"
+                        type="password"
+                        placeholder="Mật khẩu"
+                        autocomplete="current-password"
+                        required
+                />
+            </div>
+
+            <button class="btn-primary" type="submit">
+                ĐĂNG NHẬP
+            </button>
+
+            <div class="forgot-row">
+                Bạn quên mật khẩu?
+                <a href="#">Bấm vào đây</a>
+            </div>
+        </form>
+
+        <div class="or-line">
+            <div class="bar"></div>
+            <div class="label">Hoặc</div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Chưa bật OAuth2 -> để button thông báo -->
+        <button
+                type="button"
+                class="btn-alt"
+                title="Chức năng đang phát triển"
+                onclick="alert('Tính năng đăng nhập Google sẽ được bổ sung ở phiên bản sau');"
+        >
+            Đăng nhập bằng Google
+        </button>
+
+        <div class="bottom-link">
+            Chưa có tài khoản?
+            <a href="/register">Đăng ký</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

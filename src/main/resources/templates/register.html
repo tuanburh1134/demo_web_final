@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký | C1-TW</title>
+</head>
+<body style="margin:0;padding:24px;background-color:#fff;color:#000;font-family:-apple-system,BlinkMacSystemFont,'Inter',system-ui,Roboto,'Helvetica Neue',Arial,sans-serif;">
+<div style="max-width:1100px;margin:0 auto;background-color:#fdf0e6;border-radius:8px;padding:40px 24px 80px;border:1px solid #e4cdbd;">
+    <h1 style="font-size:15px;font-weight:500;color:#999;margin:0 0 24px;">Đăng ký</h1>
+
+    <div style="max-width:420px;margin:0 auto;background-color:#fff;border:1px solid #999;border-radius:4px;padding:24px;box-shadow:0 2px 6px rgba(0,0,0,0.06);text-align:center;">
+        <div style="font-size:22px;font-weight:600;margin-bottom:16px;">
+            <span style="color:#ffa726;">C1-</span>TW
+        </div>
+
+        <form method="post" action="/register">
+            <div style="text-align:left;margin-bottom:16px;">
+                <input name="displayName" type="text" placeholder="Tên hiển thị"
+                       style="width:100%;padding:10px 12px;font-size:15px;border:1px solid #999;border-radius:4px;outline:none;" />
+            </div>
+
+            <div style="text-align:left;margin-bottom:16px;">
+                <input name="email" type="email" placeholder="Nhập email"
+                       style="width:100%;padding:10px 12px;font-size:15px;border:1px solid #999;border-radius:4px;outline:none;" />
+            </div>
+
+            <div style="text-align:left;margin-bottom:16px;">
+                <input name="password" type="password" placeholder="Mật khẩu"
+                       style="width:100%;padding:10px 12px;font-size:15px;border:1px solid #999;border-radius:4px;outline:none;" />
+            </div>
+
+            <div style="text-align:left;margin-bottom:16px;">
+                <input name="confirmPassword" type="password" placeholder="Nhập lại mật khẩu"
+                       style="width:100%;padding:10px 12px;font-size:15px;border:1px solid #999;border-radius:4px;outline:none;" />
+            </div>
+
+            <div style="text-align:left;margin:8px 0 20px;font-size:13px;color:#444;">
+                <label>
+                    <input type="checkbox" style="transform:translateY(2px);margin-right:6px;" />
+                    Tôi đồng ý với điều khoản sử dụng
+                </label>
+            </div>
+
+            <button type="submit" style="width:100%;background-color:#337dff;color:#fff;border:1px solid #0f4fff;border-radius:4px;font-size:15px;font-weight:600;padding:11px 12px;cursor:pointer;">
+                ĐĂNG KÝ
+            </button>
+
+            <div style="font-size:13px;color:#000;margin-top:16px;">
+                Đã có tài khoản?
+                <a href="/login" style="color:#1a73e8;text-decoration:none;font-weight:500;">Đăng nhập ngay</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
